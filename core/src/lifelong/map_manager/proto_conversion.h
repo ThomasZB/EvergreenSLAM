@@ -29,7 +29,7 @@
 #include "mapping/submap.h"
 #include "sensor/point_cloud.h"
 
-// protobuf >= 36 includes absl/log/log.h from descriptor.h, and its LOG replaces glog's.
+// protobuf 36.x includes absl/log/log.h from descriptor.h (gone in 37); its LOG replaces glog's.
 #undef LOG
 #define LOG(severity) COMPACT_GOOGLE_LOG_##severity.stream()
 
