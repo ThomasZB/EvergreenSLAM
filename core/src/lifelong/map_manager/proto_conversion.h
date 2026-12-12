@@ -12,6 +12,8 @@
 #ifndef EVERGREENSLAM_LIFELONG_MAP_MANAGER_PROTO_CONVERSION_H_
 #define EVERGREENSLAM_LIFELONG_MAP_MANAGER_PROTO_CONVERSION_H_
 
+#include <glog/logging.h>
+
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 #include <memory>
@@ -26,6 +28,10 @@
 #include "mapping/grid_mapping/grid_map.h"
 #include "mapping/submap.h"
 #include "sensor/point_cloud.h"
+
+// protobuf >= 36 includes absl/log/log.h from descriptor.h, and its LOG replaces glog's.
+#undef LOG
+#define LOG(severity) COMPACT_GOOGLE_LOG_##severity.stream()
 
 namespace evergreenslam::lifelong {
 

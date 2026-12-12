@@ -17,7 +17,12 @@ find_package(Eigen3 REQUIRED)
 find_package(Ceres REQUIRED)
 find_package(glog REQUIRED)
 find_package(yaml-cpp REQUIRED)
-find_package(Protobuf REQUIRED)
+# protobuf's own package carries the abseil libraries its headers need from 36 on; the
+# FindProtobuf module does not. Ubuntu's 3.21 ships no package, hence the fallback.
+find_package(protobuf CONFIG QUIET)
+if(NOT protobuf_FOUND)
+  find_package(Protobuf REQUIRED)
+endif()
 
 # Apple clang ships without the OpenMP runtime, so point the module at the
 # Homebrew libomp before giving up on it. Conda-forge clang (pixi) links its own
